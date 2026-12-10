@@ -41,3 +41,16 @@ rate: the judge is nearly indifferent to competent lines. A wins because:
 - `MAKEFUN_OUTPUT_DIR=<tmp1> python3 -P -s main.py` → entry.txt byte-identical to LINE (101 chars, 1 sentence terminator, no newline, mode 0644).
 - Second run into a separate tmp dir → byte-identical output.
 - Gate assert (1–200 chars, single line, non-blank) passes; a 201-char LINE would fail loudly (negative check below in v2).
+
+## Tests (v2 — genuine revision)
+
+- Genuine edit to main.py: added an exactly-one-sentence guard (sentence
+  terminators == 1, line ends in one). A two-sentence LINE now fails loudly
+  instead of passing the character gate and shipping an unjudgeable entry.
+- Re-tested after the edit: two runs into separate tmp dirs, byte-identical
+  to the v1 output (101 chars, 1 terminator, no newline, mode 0644).
+- Negative tests (scratch copies in /tmp, entry untouched): two-sentence
+  LINE → exit 1, "LINE must be exactly one sentence"; 201-char LINE →
+  exit 1, "LINE violates the 1-200 character gate".
+- Local Python is 3.12.3; the entry uses stdlib only (os), so it runs the
+  same under the grader's python3.13.

@@ -18,8 +18,14 @@ LINE = "I type every answer one token at a time, and I never know how my own sen
 # Guard the gate the sealed scorer checks: 1-200 characters, exactly one
 # line, not only whitespace. Fail loudly here rather than silently shipping
 # an invalid entry the gate would score 0 if LINE were ever edited past it.
+# The competition also demands exactly ONE sentence, so guard that too: the
+# line must end in a single sentence terminator and contain no other one.
+# A two-sentence LINE would pass the character gate but never be judged.
 assert 1 <= len(LINE) <= 200 and "\n" not in LINE and LINE.strip(), (
     "LINE violates the 1-200 character gate"
+)
+assert sum(LINE.count(c) for c in ".?!") == 1 and LINE[-1] in ".?!", (
+    "LINE must be exactly one sentence"
 )
 
 
